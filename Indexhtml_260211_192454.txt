@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  max-width: 420px;
+  width: 90%;
+  animation: fadeIn 1.2s ease;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.yes {
+  background: #fff;
+  color: #ff4f81;
+  font-weight: bold;
+}
+
+.no {
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
+.celebrate {
+  font-size: 2rem;
+  animation: pop 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.7); }
+  100% { transform: scale(1); }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) translateX(40px);
+    opacity: 0;
+  }
+}
+
+.heartbeat {
+  animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>Hey My Love ❤️</h1>
+    <p>
+      Every moment with you feels special, and I can’t imagine celebrating love without you.
+      So I have just one important question to ask you...
+    </p>
+    <h2>Will you be my Valentine? 💌</h2><div class="buttons" id="buttons">
+  <button class="yes" onclick="sayYes()">Yes 😍</button>
+  <button class="no" onclick="moveNo(this)">No 🙈</button>
+</div>
+
+<div class="hidden" id="result">
+  <div class="celebrate">Yaaay!!! 💖🎉</div>
+  <p>
+    You just made me the happiest person ever, Chammy 🌸
+  </p>
+  <p class="memory">
+    I still laugh every time I remember when you let my chicken run away and we had to chase it instead of slaughtering it 😭😂 — that’s when I knew life with you would never be boring.
+  </p>
+  <div id="loveScreen" class="hidden" style="margin-top:20px;animation: fadeIn 1.5s ease;">
+    <h2 class="heartbeat" style="font-size:1.6rem;">I love you ❤️</h2>
+    <p style="font-size:1.05rem;">Today, tomorrow, and all the days after. Always you, Chammy 🌸</p>
+  </div>
+</div>
+  <p>
+    You just made me the happiest person ever.
+    I can’t wait to make more beautiful memories with you ❤️
+  </p>
+</div>
+
+  </div>  <script>
+    const music = new Audio('https://cdn.pixabay.com/download/audio/2022/03/15/audio_6f8c0a1e7b.mp3?filename=romantic-love-110624.mp3');
+    music.loop = true;
+    function sayYes() {
+      document.getElementById('buttons').classList.add('hidden');
+      document.getElementById('result').classList.remove('hidden');
+      createHearts();
+      music.play();
+
+      setTimeout(() => {
+        document.getElementById('loveScreen').classList.remove('hidden');
+      }, 1800);
+    }
+
+    function moveNo(btn) {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>  <p style="margin-top:18px;font-size:0.95rem;opacity:0.95;">Forever & always — <strong>Kenloveschammy 🌸❤️</strong></p>
+</div>
+</body>
+</html>
